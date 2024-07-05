@@ -28,9 +28,9 @@ cd strexplode
 make
 ```
 
-<sup>Note: - ```strexpode_test``` can now be invoked. See Example, below. - To compile only: ```make compile```</sup>
+<sup>Note: - ```strexpode_test``` can now be executed. See Example, below. - To compile only: ```make compile```</sup>
 
-Move ```strexplode.h``` to your local C library or in your project directory and indicate this to your compiler accordingly.
+Move ```strexplode.h``` to your local C library or in your project location and indicate this to your compiler accordingly.
 
 ---
 
@@ -41,10 +41,11 @@ Add ```#include "strexplode.h"``` to your source file.
 In your source add something along these lines:
 
 ```C
+char **result
 char *astring = "this is a simple string";
 char delimeter = ' ';
 int word_count;
-char** result = strexplode(astring, delimeter, &word_count);
+word_count = strexplode(&result, astring, delimeter);
 ```
 
 Reference ```strexplode_test.c``` as an example.
@@ -54,7 +55,7 @@ Reference ```strexplode_test.c``` as an example.
 ### Signature
 
 ```C
-char** = strexplode(*char, char, *int)
+int strexplode(char**, char*, char)
 ```
 
 ---
@@ -65,9 +66,9 @@ There are 3 mandatory parameters.
 
 They are, in order:
 
+1. the address of the resulting char array (```char**```)
 1. the subject string (```char*```)
 1. the delimeter where to split the subject string (```char```)
-1. word count (```int*```)
 
 ---
 
