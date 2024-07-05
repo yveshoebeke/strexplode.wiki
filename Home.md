@@ -96,6 +96,12 @@ make
 
 ---
 
+### Errors
+
+1. A return of ```-1``` indicates failure. An error message will be printed to ```stderr```
+
+---
+
 ### Issues
 
 1. There are 2 open issues, see [here](https://github.com/yveshoebeke/strexplode/issues).
